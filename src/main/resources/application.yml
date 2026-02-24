@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: dify-java-runtime
+
+  # Database configuration (use env vars in production: SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD)
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dify}
+    username: ${SPRING_DATASOURCE_USERNAME:dify}
+    password: ${SPRING_DATASOURCE_PASSWORD:your_password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 3600000
+
+  # JPA configuration
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+
+  # Security configuration
+  security:
+    basic:
+      enabled: false
+
+# Server configuration
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+# Logging configuration
+logging:
+  level:
+    root: info
+    com.dify: debug
+
+# Custom configuration
+app:
+  cors:
+    enabled: true
+    allowed-origins: "*"
+    allowed-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    allowed-headers: "*"
+    max-age: 3600
+
+# Workflow configuration
+workflow:
+  node:
+    timeout: 300000  # 5 minutes in milliseconds
+
+# Plugin daemon (LLM invocation, set via env: PLUGIN_DAEMON_URL, PLUGIN_DAEMON_API_KEY)
+plugin:
+  daemon:
+    url: ${PLUGIN_DAEMON_URL:}
+    api-key: ${PLUGIN_DAEMON_API_KEY:}
+    default-credentials:
+      endpoint_url: ${PLUGIN_DAEMON_DEFAULT_ENDPOINT:}
+      api_key: ${PLUGIN_DAEMON_DEFAULT_API_KEY:}
+
+# Code executor (sandbox, set via env: CODE_EXECUTOR_ENDPOINT, CODE_EXECUTOR_API_KEY)
+code:
+  executor:
+    endpoint: ${CODE_EXECUTOR_ENDPOINT:}
+    api-key: ${CODE_EXECUTOR_API_KEY:}
+
+# Local file storage for document uploads
+file:
+  storage:
+    base-dir: ${FILE_STORAGE_BASE_DIR:${java.io.tmpdir:/tmp}/dify_upload_files}
