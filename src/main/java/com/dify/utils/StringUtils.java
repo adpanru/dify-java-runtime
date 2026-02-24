@@ -369,7 +369,7 @@ public class StringUtils {
     /**
      * 是否是数字
      *
-     * @param str
+     * @param Str
      * @return
      */
     public static boolean isDigit(String str) {
