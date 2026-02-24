@@ -1,7 +1,0 @@
-{
-  "tenantId": "fbcc1c83-2d48-4ba7-b6d9-7ab4bbfcdb74",
-  "triggeredFrom": "debugging",
-  "inputs": {
-    "ask": "测试从数据库加载工作流"
-  }
-}
